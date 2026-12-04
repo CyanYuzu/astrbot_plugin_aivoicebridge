@@ -3,6 +3,6 @@ display_name: AIVoiceBridge 参数控制
 desc: 配置 A.I.VOICE 一代或二代本地桥接的声库、合成参数及二代原生风格，配合 AIVoiceBridge 使用。
 short_desc: A.I.VOICE / A.I.VOICE2 桥接参数与声库控制
 author: CyanYuzu
-version: v1.1.0
+version: v1.1.1
 repo: https://github.com/CyanYuzu/astrbot_plugin_aivoicebridge
 astrbot_version: ">=4.0.0"

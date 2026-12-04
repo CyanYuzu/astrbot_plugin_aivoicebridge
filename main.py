@@ -38,7 +38,7 @@ DEFAULT_API_BASE = "http://127.0.0.1:18765"
     "astrbot_plugin_aivoicebridge",
     "AIVoiceBridge",
     "A.I.VOICE / A.I.VOICE2 桥接 TTS 参数控制",
-    "1.1.0",
+    "1.1.1",
 )
 class AIVoiceBridgePlugin(Star):
     """AIVoice 桥接参数控制插件。"""
@@ -159,7 +159,7 @@ class AIVoiceBridgePlugin(Star):
                 yield event.plain_result("桥接当前默认参数:\n" + self._format(result))
             elif action in {"voices", "health", "parameters"}:
                 result = await self._get_info(action)
-                yield event.plain_result(self._format(result))
+                yield event.plain_result(self._format_health(result) if action == "health" else self._format(result))
             else:
                 yield event.plain_result("用法: /aivoice [push|status|voices|health|parameters]")
         except Exception as e:  # noqa: BLE001 - 插件容错, 不允许异常导致崩溃
@@ -172,6 +172,16 @@ class AIVoiceBridgePlugin(Star):
                 except (ValueError, AttributeError):
                     pass
             yield event.plain_result(f"❌ 操作失败: {detail}")
+
+    @classmethod
+    def _format_health(cls, health: dict) -> str:
+        backend = health.get("backend")
+        if health.get("engine") != "aivoice2" or not isinstance(backend, dict):
+            return cls._format(health)
+        version = backend.get("editor_version")
+        editor = f"A.I.VOICE2 Editor {version}" if version else "A.I.VOICE2 Editor"
+        state = "已就绪" if backend.get("ready") is True else "未就绪"
+        return f"{editor} · {state}\n" + cls._format(backend)
 
     @staticmethod
     def _format(d: dict) -> str:

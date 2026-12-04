@@ -1,4 +1,12 @@
-# 1.1.0 验收记录
+# 验收记录
+
+## 1.1.1 与 Editor 2.14.1
+
+2026-12-04，本机隔离环境使用 AstrBot 4.30.3、AIVoiceBridge HTTP 适配器、DLL 桥 0.1.2 和正版 Editor 2.14.1。34 项插件单元检查通过。
+
+AstrBot 原版 `PluginManager` 读取 `metadata.yaml` 和配置 schema、加载插件并运行 `initialize()`。真实的命令注册处理器执行了 `push`、`status`、`voices`、`health`、`parameters`。原版 `ProviderGSVTTS.get_audio()` 经 HTTP 桥取得原 Editor 生成的有效 48 kHz 单声道 PCM16 WAV。未运行远端部署或发送聊天消息。
+
+## 1.1.0 验收记录
 
 日期：2026-10-16。环境：Windows、AIVoiceBridge 1.1.0、正版 A.I.VOICE2 Editor 2.13.0 / DLL 协议 2。
 结构化摘要见 [validation-summary.json](validation-summary.json)。原始本机记录位于被忽略的 `evidence/`。

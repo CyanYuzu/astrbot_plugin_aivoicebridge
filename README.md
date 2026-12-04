@@ -1,14 +1,14 @@
 # AIVoiceBridge 参数控制插件
 
 在 AstrBot 中设置 **A.I.VOICE 一代或二代** 的默认声库和语音参数。
-1.1.0 增加二代声库 ID、原生风格及词典设置，保留一代参数和已有命令。
+1.1.1 的 `/aivoice health` 会显示实际连接的二代 Editor 版本与就绪状态。二代支持声库 ID、原生风格和日语词典，既有一代配置仍可使用。
 音频仍由 AstrBot 内置的 `gsv_tts_selfhost` provider 从 `/tts` 获取；本插件把默认参数写入 HTTP 桥的 `/config`。
 
 ## 依赖与安装
 
 1. Windows 本机运行 [AIVoiceBridge](https://github.com/CyanYuzu/AIVoiceBridge) **1.1.0**。
-2. 使用二代时，先在正版 Editor 中安装 [AIVoice2-Bridge](https://github.com/CyanYuzu/AIVoice2-Bridge) 协议 2 DLL，正常打开 Editor。
-3. 在 AstrBot WebUI 安装或更新本插件，自动安装 `requirements.txt` 中的 `httpx`；重载插件。
+2. 使用二代时，先在正版 Editor 中安装 [AIVoice2-Bridge 0.1.2](https://github.com/CyanYuzu/AIVoice2-Bridge/releases) 的协议 2 DLL，再正常打开 Editor。已验证 Editor 2.13.0 和 2.14.1。
+3. 在 AstrBot WebUI 的插件页，用本仓库地址安装或更新插件。AstrBot 读取 `requirements.txt` 安装 `httpx`。安装后在插件配置中保存参数，再重载。
 4. AstrBot 的 GSV 自托管 provider 与本插件配置相同的 HTTP 地址。
    远端部署继续使用现有 SSH 反向隧道；同机部署直接访问 HTTP 桥。
 
@@ -67,7 +67,7 @@ HTTP 桥是原有组件；本插件不启动 Editor 或任何本地辅助进程�
 - `/aivoice`、`/aivoice status`：查看桥接持久默认参数及后端。
 - `/aivoice push`：推送插件配置。
 - `/aivoice voices`：查询实际安装的声库及二代原生风格。
-- `/aivoice health`：检查实际 Editor 连接、就绪状态和二代队列。
+- `/aivoice health`：查看二代 Editor 的版本、就绪状态和队列。如果 Editor 刚升级，可用这条命令确认连接到了预期的版本。
 - `/aivoice parameters`：查询原厂参数范围及不支持的字段。
 
 修改配置后请重载插件或执行 `push`。后端选错时返回 `ENGINE_MISMATCH`；Editor 未打开时返回
@@ -78,9 +78,9 @@ HTTP 桥是原有组件；本插件不启动 Editor 或任何本地辅助进程�
 
 ```shell
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q tests
 # 独立测试配置的真实 HTTP 桥和正版 Editor 均已运行时：
-python tests/e2e_bridge.py --api-base http://127.0.0.1:19765
+python tests/e2e_bridge.py --api-base http://127.0.0.1:19765 --expected-editor-version 2.14.1
 ```
 
 单元测试隔离 AstrBot 注册与事件对象。真实合成验收运行本插件的实际 HTTP 方法、命令及初始化逻辑，
@@ -89,4 +89,4 @@ HTTP 调用和声库合成都是真实执行；未据此宣称 VPS 上的完整 
 
 ## License
 
-[MIT](LICENSE) © CyanYuzu。需合法安装、激活原厂 Editor 和声库。
+本插件采用 [GNU Affero General Public License v3](LICENSE)。Windows HTTP 适配器、Editor DLL 桥和 YMM4 插件的当前版本也采用 AGPL v3。原厂 Editor 和声库适用其各自许可。

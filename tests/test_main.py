@@ -365,6 +365,17 @@ def test_discovery_commands_use_real_bridge_routes(action):
     assert "aivoice2" in result[0]
 
 
+def test_v2_health_shows_editor_version_and_retains_fault():
+    p = make_plugin({"engine": "aivoice2"})
+    health = {"engine": "aivoice2", "backend": {"editor_version": "2.14.1", "ready": False,
+                                                "fault": {"code": "EDITOR_NOT_READY"}}}
+    patcher, _ = _patch_client(_FakeResponse(health))
+    with patcher:
+        result = collect_results(p.aivoice(_FakeEvent("/aivoice health")))
+    assert "A.I.VOICE2 Editor 2.14.1" in result[0]
+    assert "未就绪" in result[0] and "EDITOR_NOT_READY" in result[0]
+
+
 def test_command_preserves_bridge_error_code_and_message():
     p = make_plugin({"engine": "aivoice2"})
     request = httpx.Request("POST", f"{main.DEFAULT_API_BASE}/config")
@@ -383,4 +394,4 @@ def test_schema_and_registration_versions_match():
     assert schema["engine"]["default"] == "aivoice"
     assert schema["voice"]["default"] == ""
     assert schema["styles"]["default"] == "{}"
-    assert "version: v1.1.0" in (root / "metadata.yaml").read_text(encoding="utf-8")
+    assert "version: v1.1.1" in (root / "metadata.yaml").read_text(encoding="utf-8")

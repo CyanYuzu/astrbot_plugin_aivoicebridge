@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- `/aivoice health` 直接显示二代 Editor 的版本和就绪状态，并附上桥接详情。
+- 更新 2.14.1 的安装、验证步骤，修正 README 中的许可证名称。统一四个相关仓库的源码授权说明为 AGPL v3。
+
 ## 1.1.0
 
 - 新增 `engine=aivoice2`，通过 AIVoiceBridge 1.1.0 连接二代 DLL API。
